@@ -62,7 +62,7 @@ enlaces = ""
 for n, u in cfg["enlaces"].items():
     if u:
         qr = segno.make(u, error="m").svg_inline(scale=1, border=0, dark="#0e2f5e", omitsize=True)
-        enlaces += f'<div class="enlace"><div class="qr">{qr}</div><b>{n}</b><a href="{u}">{re.sub("^https?://(www.)?", "", u).replace("/", "/<wbr>")}</a></div>'
+        enlaces += f'<div class="enlace"><div class="qr">{qr}</div><b>{n}</b><a href="{u}">{re.sub("^https?://(www.)?", "", u).rstrip("/").replace("/", "/<wbr>").replace("-", "-<wbr>")}</a></div>'
     else:
         enlaces += f'<div class="enlace"><div class="qr vacio"></div><b>{n}</b>{falta("Pendiente")}</div>'
 
