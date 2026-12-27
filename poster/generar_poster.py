@@ -62,7 +62,7 @@ enlaces = ""
 for n, u in cfg["enlaces"].items():
     if u:
         qr = segno.make(u, error="m").svg_inline(scale=1, border=0, dark="#0e2f5e", omitsize=True)
-        enlaces += f'<div class="enlace"><div class="qr">{qr}</div><b>{n}</b><a href="{u}">{re.sub("^https?://(www.)?", "", u)}</a></div>'
+        enlaces += f'<div class="enlace"><div class="qr">{qr}</div><b>{n}</b><a href="{u}">{re.sub("^https?://(www.)?", "", u).replace("/", "/<wbr>")}</a></div>'
     else:
         enlaces += f'<div class="enlace"><div class="qr vacio"></div><b>{n}</b>{falta("Pendiente")}</div>'
 
@@ -93,7 +93,7 @@ table{{width:100%;border-collapse:collapse;font-size:31px;font-variant-numeric:t
 svg{{width:100%;display:block}}.eje{{font-size:23px;fill:#5b6572}}.et{{font-size:27px;fill:#1b2430}}.val{{font-size:25px;font-weight:700;fill:#1b2430}}h3{{font-size:32px;margin:0 0 12px}}.nota{{font-size:27px;color:#44546a;margin-top:12px;line-height:1.38}}
 .comp{{display:flex;flex-direction:column;justify-content:space-between}}.comp svg{{width:80%}}.cap img{{width:100%;display:block;border:2px solid #dfe5ec;border-radius:10px}}
 ul{{padding-left:32px}}ul li{{display:list-item;margin-bottom:9px}}ul li::after{{display:none}}
-.enl{{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center}}.enlace{{display:flex;flex-direction:column;align-items:center;font-size:26px;line-height:1.3;min-width:0}}.enlace b{{font-size:28px;margin:12px 0 4px}}.enlace a{{color:#1b64be;overflow-wrap:anywhere;font-size:23px}}.qr{{width:150px;height:150px}}.qr svg{{width:100%;height:100%}}.vacio{{border:4px dashed #c9a227;border-radius:12px}}
+.enl{{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center}}.enlace{{display:flex;flex-direction:column;align-items:center;font-size:26px;line-height:1.3;min-width:0}}.enlace b{{font-size:28px;margin:12px 0 4px}}.enlace a{{color:#1b64be;overflow-wrap:anywhere;font-size:21px}}.qr{{width:150px;height:150px}}.qr svg{{width:100%;height:100%}}.vacio{{border:4px dashed #c9a227;border-radius:12px}}
 .falta{{background:#fff1bf;color:#5c4700;padding:2px 12px;border-radius:8px;font-weight:600}}
 footer{{padding:20px 80px 30px;font-size:24px;line-height:1.4;color:#44546a}}
 </style><body>
