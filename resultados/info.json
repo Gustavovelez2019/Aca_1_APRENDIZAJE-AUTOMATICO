@@ -1,0 +1,54 @@
+{
+ "umbrales": {
+  "Regresión logística": 0.32000000000000006,
+  "Random Forest": 0.30000000000000004,
+  "Red neuronal (MLP)": 0.29000000000000004
+ },
+ "epocas": 30,
+ "hiperparametros": {
+  "Regresión logística": "{'C': 0.03}",
+  "Random Forest": "{'max_depth': 10, 'min_samples_leaf': 20}",
+  "Red neuronal (MLP)": "{'capas': (64, 32), 'dropout': 0.4}"
+ },
+ "auc_validacion": {
+  "Regresión logística": 0.8290903708572647,
+  "Random Forest": 0.8333429230175532,
+  "Red neuronal (MLP)": 0.8284660726987849
+ },
+ "ic_auc": {
+  "Regresión logística": [
+   0.7892212245663095,
+   0.8348407595020192
+  ],
+  "Random Forest": [
+   0.7944406236765483,
+   0.8404015198418735
+  ],
+  "Red neuronal (MLP)": [
+   0.7933156141281985,
+   0.8385421966181626
+  ],
+  "Regla: recencia": [
+   0.7466193776385212,
+   0.7991853682939783
+  ]
+ },
+ "n_prueba": 1568,
+ "fugas_prueba": 372,
+ "n_entrena": 12088,
+ "n_panel": 16543,
+ "vendedores_panel": 2532,
+ "filas_crudas": 1550922,
+ "dias_regla": 22,
+ "auc_texto": [
+  0.8290903708572647,
+  0.8291818721867684
+ ],
+ "auc_semillas": [
+  0.8161119502283597,
+  0.8151904196784983,
+  0.8159141583054628,
+  0.813423778185349,
+  0.8196632142985579
+ ]
+}
