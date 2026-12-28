@@ -1,6 +1,6 @@
 # Predicción de fuga de vendedores en Olist
 
-**Autor:** Gustavo Velez Muñoz · **App:** https://aca1aprendizaje-automatico-9ypvkleifdegmhybcomoe6.streamlit.app/
+**Autor:** Gustavo Velez Muñoz · **App:** https://aca1aprendizaje-automatico-9ypvkleifdegmhybcomoe6.streamlit.app/ · **Video:** https://youtu.be/sLxHdbK8nvg
 
 Proyecto integrador ACA N.º 1 · Aprendizaje Automático · Especialización en Inteligencia Artificial · CUN
 
