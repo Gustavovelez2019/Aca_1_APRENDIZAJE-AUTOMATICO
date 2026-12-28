@@ -1,7 +1,7 @@
 """Genera el póster en PDF (A1 vertical) con las cifras de `resultados/`.
 
 Uso:  1) completa poster/datos_poster.json  2) python poster/generar_poster.py
-Requiere Google Chrome y `pip install playwright segno`.
+Requiere Google Chrome y `pip install playwright`.
 """
 import base64
 import json
@@ -9,7 +9,6 @@ import re
 from pathlib import Path
 
 import pandas as pd
-import segno
 from playwright.sync_api import sync_playwright
 
 R = Path(__file__).resolve().parent.parent
@@ -60,11 +59,8 @@ g_neg = f'<svg viewBox="0 0 960 305">{s}</svg>'
 rf = q.loc["Random Forest"]
 enlaces = ""
 for n, u in cfg["enlaces"].items():
-    if u:
-        qr = segno.make(u, error="m").svg_inline(scale=1, border=0, dark="#0e2f5e", omitsize=True)
-        enlaces += f'<div class="enlace"><div class="qr">{qr}</div><b>{n}</b><a href="{u}">{re.sub("^https?://(www.)?", "", u).rstrip("/").replace("/", "/<wbr>").replace("-", "-<wbr>")}</a></div>'
-    else:
-        enlaces += f'<div class="enlace"><div class="qr vacio"></div><b>{n}</b>{falta("Pendiente")}</div>'
+    valor = f'<a href="{u}">{re.sub("^https?://(www.)?", "", u).rstrip("/")}</a>' if u else falta("Pendiente")
+    enlaces += f'<div class="enlace"><b>{n}</b>{valor}</div>'
 
 FUENTES = [("Pedidos", "99.441"), ("Ítems", "112.650"), ("Clientes", "99.441"), ("Reseñas", "99.224"), ("Pagos", "103.886"),
            ("Productos", "32.951"), ("Vendedores", "3.095"), ("Geolocalización", "1.000.163"), ("Traducción", "71")]
@@ -121,7 +117,7 @@ table{{width:100%;border-collapse:collapse;font-size:31px;font-variant-numeric:t
 svg{{width:100%;display:block}}.eje{{font-size:23px;fill:#5b6572}}.et{{font-size:27px;fill:#1b2430}}.val{{font-size:25px;font-weight:700;fill:#1b2430}}h3{{font-size:32px;margin:0 0 12px}}.nota{{font-size:27px;color:#44546a;margin-top:12px;line-height:1.38}}
 .comp{{display:flex;flex-direction:column;justify-content:space-between}}.comp svg{{width:80%}}.cap img{{width:100%;display:block;border:2px solid #dfe5ec;border-radius:10px}}
 ul{{padding-left:32px}}ul li{{margin-bottom:9px}}
-.enl{{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center}}.enlace{{display:flex;flex-direction:column;align-items:center;font-size:26px;line-height:1.3;min-width:0}}.enlace b{{font-size:28px;margin:12px 0 4px}}.enlace a{{color:#1b64be;overflow-wrap:anywhere;font-size:21px}}.qr{{width:150px;height:150px}}.qr svg{{width:100%;height:100%}}.vacio{{border:4px dashed #c9a227;border-radius:12px}}
+.enl{{display:flex;flex-direction:column;gap:14px}}.enlace{{border-left:7px solid #257de0;padding-left:20px;line-height:1.35}}.enlace b{{display:block;font-size:31px}}.enlace a{{color:#1b64be;font-size:27px;overflow-wrap:anywhere}}
 .falta{{background:#fff1bf;color:#5c4700;padding:2px 12px;border-radius:8px;font-weight:600}}
 footer{{padding:20px 80px 30px;font-size:24px;line-height:1.4;color:#44546a}}
 </style><body>
